@@ -1,0 +1,14 @@
+[Unit]
+Description=Storm Suit Azure Blob Downloader
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=stormdl
+Group=stormdl
+EnvironmentFile=/etc/storm-suit-downloader/storm-suit-downloader.env
+ExecStart=/opt/storm-suit-downloader/venv/bin/python /opt/storm-suit-downloader/storm_suit_downloader.py --config /etc/storm-suit-downloader/config.yaml
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

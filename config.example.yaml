@@ -1,0 +1,21 @@
+azure:
+  tenant_id: "5407dcc6-f016-4b19-91d6-c785619e06b6"
+  client_id: "df497bcd-c603-456f-be1d-8f1ffd0dcf57"
+  client_secret_env: "AZURE_CLIENT_SECRET"
+  storage_account: "staeronousblobprod1"
+  container: "project-storm-suit"
+
+downloader:
+  destination_dir: "/data/storm-suit"
+  state_file: "/var/lib/storm-suit-downloader/state.json"
+  temp_dir: "/data/storm-suit/.tmp"
+  ready_marker: "_READY"
+  spare_disk_gb: 20
+  log_file: "/var/log/storm-suit-downloader.log"
+  # Optional: skip blobs named _READY when downloading actual payload files.
+  skip_ready_marker_download: true
+  # Optional: fail this run if one blob download fails.
+  fail_fast: true
+  # Optional: root prefixes to ignore.
+  ignored_prefixes:
+    - ".tmp"
